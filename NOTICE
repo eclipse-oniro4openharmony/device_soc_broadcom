@@ -1,0 +1,59 @@
+# Notices for Eclipse Oniro for OpenHarmony — Broadcom SoC adaptation
+
+This content is maintained by the Eclipse Oniro for OpenHarmony project
+(Broadcom BCM2711 SoC adaptation for the Raspberry Pi targets).
+
+* https://projects.eclipse.org/projects/oniro.oniro4openharmony
+
+## Source Code
+
+The project maintains the following source code repository for this content:
+
+* https://github.com/eclipse-oniro4openharmony/device_soc_broadcom
+
+## Copyright
+
+All content is the property of the respective authors or their employers. For
+more information regarding authorship of content, please consult the listed
+source code repository logs.
+
+## Declared Project License
+
+This program and the accompanying materials are made available under the terms
+of the Apache License, Version 2.0, which is available at
+https://www.apache.org/licenses/LICENSE-2.0.
+
+    SPDX-License-Identifier: Apache-2.0
+
+## Third-party Content
+
+### Mesa 3D graphics library (prebuilt)
+
+* Files, for both the 32- and 64-bit userspace
+  (`bcm2711/hardware/gpu/lib/` and `bcm2711/hardware/gpu/lib64/`):
+  * `libgallium_dri.so` (~59 MB and ~55 MB respectively — the V3D/VC4 Gallium
+    driver)
+  * `libEGL.so.1.0.0`
+  * `libGLESv1_CM.so.1.1.0`
+  * `libGLESv2.so.2.0.0`
+  * `libgbm.so.1.0.0`
+  * `libglapi.so.0.0.0`
+* Version: **Mesa 22.2.4**, Broadcom V3D driver, built for `aarch64` with the
+  OHOS toolchain (clang 15.0.4 / LLD 15.0.4). The binaries are unstripped and
+  retain debug info.
+* License: MIT. Mesa also links components under other permissive licences;
+  see the Mesa documentation for the full breakdown.
+* Project: https://www.mesa3d.org/ — https://gitlab.freedesktop.org/mesa/mesa
+
+* Header: `bcm2711/hardware/gpu/include/gbm.h`
+* License: MIT — Copyright (c) 2011 Intel Corporation
+* Project: https://www.mesa3d.org/
+
+> **Note for IP review:** these libraries are committed binaries with no
+> recorded build provenance — there is no source revision, build recipe or
+> checksum in this repository that would let a consumer reproduce them. The
+> equivalent x86 driver set in `device_soc_oniro` was rebuilt from pinned
+> source (Mesa 25.0.7) and documents its chain in
+> `x86_general/hardware/gpu/lib64/PROVENANCE.md`. Doing the same here, or
+> recording the provenance of these binaries, is outstanding work for the
+> Eclipse IP due-diligence review.
